@@ -110,11 +110,7 @@ export function HomePage() {
       <header className="landing-header">
         <div className="wide-container nav-bar">
           <a href="#inicio" className="landing-brand" onClick={closeMenu}>
-            <img src="/logo-alma-misionera.svg" alt="Logo Fundación Alma Misionera" />
-            <span>
-              <small>Fundación</small>
-              <strong>Alma Misionera</strong>
-            </span>
+            <img src="/logo-mark.png" alt="Fundación Alma Misionera" />
           </a>
           <nav className={`landing-nav ${menuOpen ? 'is-open' : ''}`}>
             <a href="#inicio" onClick={closeMenu}>
