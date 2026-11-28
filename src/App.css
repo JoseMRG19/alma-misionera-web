@@ -113,6 +113,7 @@
 .hero-text {
   position: relative;
   z-index: 1;
+  animation: slide-in-left 0.8s ease both;
 }
 .badge {
   display: inline-flex;
@@ -176,6 +177,7 @@
 }
 .hero-card-wrap {
   position: relative;
+  animation: slide-in-right 0.9s 0.15s ease both;
 }
 .hero-card {
   position: relative;
@@ -200,6 +202,7 @@
   width: 170px;
   height: 170px;
   object-fit: contain;
+  animation: logo-float 5s ease-in-out infinite;
 }
 .logo-panel p {
   margin: 2px 0 0;
@@ -246,11 +249,13 @@
   top: -30px;
   right: -30px;
   background: #e89b14;
+  animation: glow-pulse 5s ease-in-out infinite;
 }
 .glow-pink {
   bottom: -40px;
   left: -30px;
   background: #c21b65;
+  animation: glow-pulse 5s 1.2s ease-in-out infinite;
 }
 .mission-section {
   padding: 88px 0;
@@ -287,6 +292,15 @@
   transition:
     transform 0.2s,
     box-shadow 0.2s;
+  animation: fade-up 0.7s ease both;
+}
+
+.pillar:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.pillar:nth-child(3) {
+  animation-delay: 0.24s;
 }
 .pillar:hover {
   transform: translateY(-5px);
@@ -381,6 +395,31 @@
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 3px 10px #17203306;
+  animation: fade-up 0.65s ease both;
+}
+
+.document-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.document-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.document-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.document-card:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+.document-card:nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+.document-card:nth-child(7) {
+  animation-delay: 0.48s;
 }
 .doc-top {
   display: flex;
@@ -480,6 +519,72 @@
 .footer-links small {
   color: #94a3b8;
   font-size: 11px;
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 @media (max-width: 800px) {
   .landing-nav {
