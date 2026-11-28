@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 
+const INSTAGRAM_URL = 'https://www.instagram.com/fundacionalmamisionera/reposts/'
+
 const documents = [
   ['Balance de Apertura', 'Financiero', 'Junio 2026', 'balance-de-apertura.pdf'],
   ['Acta de Constitución', 'Legal', 'Junio 2026', 'acta-de-constitucion.pdf'],
@@ -93,6 +95,7 @@ function DownloadIcon() {
 }
 
 export function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false)
   const [filter, setFilter] = useState('Todos')
   const categories = ['Todos', 'Legal', 'Financiero', 'Tributario']
   const filteredDocuments = useMemo(
@@ -100,8 +103,48 @@ export function HomePage() {
       filter === 'Todos' ? documents : documents.filter((doc) => doc.category === filter),
     [filter],
   )
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <div className="landing">
+      <header className="landing-header">
+        <div className="wide-container nav-bar">
+          <a href="#inicio" className="landing-brand" onClick={closeMenu}>
+            <img src="/logo-mark.png" alt="Fundación Alma Misionera" />
+          </a>
+          <nav className={`landing-nav ${menuOpen ? 'is-open' : ''}`}>
+            <a href="#inicio" onClick={closeMenu}>
+              Inicio
+            </a>
+            <a href="#mision" onClick={closeMenu}>
+              Nuestra labor
+            </a>
+            <a href="/nosotros" onClick={closeMenu}>
+              Sobre nosotros
+            </a>
+            <a href="#transparencia" onClick={closeMenu}>
+              Transparencia ESAL
+            </a>
+            <a
+              className="pink-button"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMenu}
+            >
+              <HeartIcon /> Apoyar misión
+            </a>
+          </nav>
+          <button
+            className="menu-button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Abrir menú"
+          >
+            {menuOpen ? '×' : '☰'}
+          </button>
+        </div>
+      </header>
+
       <section id="inicio" className="landing-hero">
         <div className="wide-container hero-layout">
           <div className="hero-text">
