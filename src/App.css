@@ -1,0 +1,62 @@
+:root {
+  --ink: #151828;
+  --blue: #3563ad;
+  --gold: #f8a815;
+  --pink: #e7247b;
+  --cream: #fffaf1;
+}
+
+.site-shell { min-height: 100vh; overflow: hidden; }
+.container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.site-header { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 800; }
+.brand img { width: 48px; height: 48px; object-fit: contain; }
+.brand span { max-width: 120px; line-height: 1; }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a { color: var(--ink); font-size: .9rem; font-weight: 700; }
+.nav-links a:hover, .nav-links a.active { color: var(--blue); }
+.button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 14px 22px; background: var(--blue); color: white; font: inherit; font-weight: 700; transition: transform .2s, background .2s; }
+.button:hover { background: #264d91; color: white; transform: translateY(-2px); }
+.button--light { background: white; color: var(--ink); }
+.button--light:hover { background: var(--cream); color: var(--ink); }
+.hero { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; min-height: 720px; padding-top: 90px; background: var(--cream); }
+.hero::after { content: ''; position: absolute; right: -10%; bottom: -35%; width: 55%; height: 80%; border-radius: 50%; background: #f8e6cc; }
+.hero-copy, .hero-art { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 18px; color: var(--pink); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+h1, h2 { margin: 0; color: var(--ink); line-height: .98; letter-spacing: -.045em; }
+h1 { max-width: 650px; font-size: clamp(3.5rem, 7vw, 6.7rem); }
+h2 { font-size: clamp(2.5rem, 5vw, 4.8rem); }
+.hero-copy p { max-width: 510px; margin: 28px 0; color: #4c5363; font-size: 1.1rem; line-height: 1.65; }
+.hero-art { display: grid; place-items: center; min-height: 470px; }
+.logo-mark { width: min(100%, 380px); filter: drop-shadow(0 24px 25px rgba(21,24,40,.12)); }
+.hero-art::before, .hero-art::after { content: ''; position: absolute; border-radius: 50%; }
+.hero-art::before { width: 74px; height: 74px; top: 12%; right: 10%; background: var(--gold); }
+.hero-art::after { width: 34px; height: 34px; bottom: 14%; left: 12%; background: var(--pink); }
+.intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; padding: 120px 0; }
+.intro p, .page-copy { color: #4c5363; font-size: 1.08rem; line-height: 1.8; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 110px; }
+.principle { padding: 28px; border-top: 4px solid var(--gold); background: #f7f7f4; }
+.principle:nth-child(2) { border-color: var(--blue); }
+.principle:nth-child(3) { border-color: var(--pink); }
+.principle h3 { margin: 0 0 10px; color: var(--ink); }
+.principle p { margin: 0; color: #656b78; line-height: 1.6; }
+.page { padding: 170px 0 100px; }
+.page-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-card { padding: 34px; background: var(--ink); color: white; border-radius: 4px; }
+.contact-card h2, .contact-card p { color: white; }
+.contact-card p { opacity: .75; line-height: 1.7; }
+.site-footer { padding: 34px 0; background: var(--ink); color: white; }
+.footer-inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+.footer-inner small { opacity: .65; }
+@media (max-width: 760px) {
+  .nav-links { gap: 12px; }
+  .nav-links .button { display: none; }
+  .hero, .intro, .page-grid { grid-template-columns: 1fr; }
+  .hero { min-height: auto; padding: 150px 0 80px; }
+  .hero-art { min-height: 300px; }
+  .intro { gap: 28px; padding: 80px 0; }
+  .principles { grid-template-columns: 1fr; padding-bottom: 80px; }
+  .page { padding-top: 140px; }
+  .footer-inner { align-items: flex-start; flex-direction: column; }
+}
