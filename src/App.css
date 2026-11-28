@@ -553,3 +553,195 @@
     gap: 12px;
   }
 }
+
+.about-page {
+  background: #fff;
+}
+
+.about-intro {
+  padding: 110px 0 90px;
+  background: linear-gradient(130deg, #f8fafc, #fff8eb);
+}
+
+.about-intro-grid,
+.about-story-grid,
+.purpose-grid,
+.about-cta-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-intro h1 {
+  max-width: 650px;
+  margin: 16px 0 0;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.eyebrow {
+  color: var(--pink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.about-intro p,
+.about-story p,
+.purpose-grid p,
+.value-card p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-story {
+  padding: 100px 0;
+}
+
+.about-mark {
+  display: grid;
+  min-height: 390px;
+  place-items: center;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1e4e8c0c, #c21b650b);
+}
+
+.about-mark img {
+  width: min(70%, 300px);
+}
+
+.about-story h2,
+.purpose-grid h2,
+.about-section-heading h2,
+.about-cta h2 {
+  margin: 12px 0 22px;
+  color: var(--ink);
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.about-story p + p {
+  margin-top: 16px;
+}
+
+.about-purpose {
+  padding: 90px 0;
+  background: var(--ink);
+}
+
+.purpose-grid {
+  align-items: start;
+}
+
+.purpose-grid h2,
+.about-purpose .eyebrow {
+  color: #fff;
+}
+
+.purpose-grid .eyebrow {
+  color: var(--gold);
+}
+
+.purpose-grid p {
+  color: #cbd5e1;
+}
+
+.about-values {
+  padding: 100px 0;
+}
+
+.about-section-heading {
+  max-width: 650px;
+  margin-bottom: 42px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.value-card {
+  min-height: 230px;
+  padding: 28px;
+  border-top: 4px solid var(--blue);
+  background: #f8fafc;
+}
+
+.value-card-2 {
+  border-color: var(--pink);
+}
+
+.value-card-3 {
+  border-color: var(--gold);
+}
+
+.value-card > span {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.value-card-2 > span {
+  color: var(--pink);
+}
+
+.value-card-3 > span {
+  color: #c78008;
+}
+
+.value-card h3 {
+  margin: 35px 0 8px;
+  font-size: 21px;
+}
+
+.value-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.about-cta {
+  padding: 70px 0;
+  background: #fff8eb;
+}
+
+.about-cta-inner {
+  gap: 30px;
+}
+
+.about-cta h2 {
+  max-width: 650px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .about-intro {
+    padding: 75px 0;
+  }
+
+  .about-intro-grid,
+  .about-story-grid,
+  .purpose-grid,
+  .about-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-story,
+  .about-values {
+    padding: 70px 0;
+  }
+
+  .about-mark {
+    min-height: 280px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+}
