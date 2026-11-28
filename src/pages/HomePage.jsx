@@ -119,9 +119,6 @@ export function HomePage() {
             <a href="#mision" onClick={closeMenu}>
               Nuestra labor
             </a>
-            <a href="/nosotros" onClick={closeMenu}>
-              Sobre nosotros
-            </a>
             <a href="#transparencia" onClick={closeMenu}>
               Transparencia ESAL
             </a>
